@@ -1,0 +1,17 @@
+version: "3.9"
+
+services:
+  tms-frontend:
+    image: tms-frontend:latest   # <-- Use your built frontend image
+    container_name: tms-frontend
+    restart: always
+    ports:
+      - "80:80"                  # Host:Container
+    environment:
+      - NODE_ENV=production
+    networks:
+      - tms-network
+
+networks:
+  tms-network:
+    driver: bridge
